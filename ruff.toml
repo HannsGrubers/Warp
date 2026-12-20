@@ -1,0 +1,21 @@
+# Keep generated files and upstream license texts out of formatting passes.
+target-version = "py312"
+line-length = 100
+extend-exclude = [
+    "build", "dist", "Release", "notices", "Cache", "Automation", "Projects",
+]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.isort]
+known-first-party = [
+    "auto_train", "balance", "colmap_import", "continuity", "diagnostics", "dialogs", "engine",
+    "exports", "exposure", "fit_options", "gpu", "inspect_panel", "intake",
+    "panels", "panorama", "solver", "scene", "setup_panel", "solved", "source", "splat_io", "studio_config",
+    "surface", "surface_check", "tasks", "timeline", "ui", "video_sampling", "viewport",
+    "warp_align", "warpspeed", "window",
+]
+
+[format]
+docstring-code-format = true

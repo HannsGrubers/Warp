@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'">
+  <title>Read Warp · {{VERSION}}</title>
+  <style>{{STYLE}}</style>
+</head>
+<body>
+  <header>
+    <button id="menu" class="icon" aria-label="Toggle navigation">☰</button>
+    <div class="brand">{{LOGO}} <b>Warp</b> <span>Source guide</span></div>
+    <button id="search" aria-label="Search files and symbols">
+      <svg viewBox="0 0 20 20" width="17" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="8" cy="8" r="5.5"/><path d="m12 12 5 5"/>
+      </svg>
+      <span>Find a file or function</span><kbd>Ctrl K</kbd>
+    </button>
+    <span class="version">v{{VERSION}}</span>
+  </header>
+  <div id="shell">
+    <aside id="nav">
+      <nav class="tabs" aria-label="Browse">
+        <button data-tab="tour">Tours</button>
+        <button data-tab="file">Files</button>
+        <button data-tab="guide">Guides</button>
+      </nav>
+      <div id="chapters"></div>
+      <footer id="inventory"></footer>
+    </aside>
+    <main id="main">
+      <div class="utility">
+        <div id="breadcrumb"></div>
+        <div id="actions">
+          <button id="toggle" class="subtle">Full file</button>
+          <button id="copy" class="subtle">Copy code</button>
+        </div>
+      </div>
+      <div id="reading">
+        <div id="lesson"></div>
+        <div id="source"></div>
+        <div id="other"></div>
+      </div>
+    </main>
+    <aside id="outline" aria-label="In this file"></aside>
+  </div>
+  <dialog id="palette">
+    <div class="input-row">
+      <input type="search" id="query" aria-label="Search" placeholder="Try Learner.update, seed, or blend…" autocomplete="off" spellcheck="false">
+      <button id="cancel" class="subtle">Esc</button>
+    </div>
+    <div id="hits"></div>
+    <footer>↑ ↓ Select &nbsp;&nbsp; Enter Open &nbsp;&nbsp; Esc Close</footer>
+  </dialog>
+  <noscript>This offline guide needs JavaScript. The same source and Markdown guides are in the Warp folder.</noscript>
+  <script id="data" type="application/json">{{DATA}}</script>
+  <script>{{SCRIPT}}</script>
+</body>
+</html>

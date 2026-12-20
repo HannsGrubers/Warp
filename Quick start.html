@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Warp | Quick start</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --t: #efefef;
+      --m: #c0c0c0;
+      --line: #474747;
+      --bg: #232323;
+      --warm: #ffa95d;
+      --blue: #a3c7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--t);
+      font: 16px/1.56 "Segoe UI",Arial,sans-serif;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #171717;
+      padding: 12px max(22px,calc(50% - 515px));
+      box-shadow: 0 1px 0 #494949;
+      z-index: 10;
+    }
+
+    header strong {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    header span {
+      color: var(--m);
+      font-size: 13px;
+    }
+
+    nav {
+      margin-left: auto;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1070px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+
+    h1,h2,h3 {
+      font-weight: 600;
+      line-height: 1.22;
+      margin: 0 0 16px;
+    }
+
+    h1 {
+      font-size: clamp(35px,5vw,56px);
+      letter-spacing: -.035em;
+    }
+
+    h2 {
+      font-size: 29px;
+    }
+
+    h3 {
+      font-size: 18px;
+    }
+
+    p,ul,ol {
+      color: var(--m);
+      max-width: 78ch;
+      margin: 10px 0;
+    }
+
+    strong,b {
+      color: var(--t);
+    }
+
+    section {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      scroll-margin-top: 65px;
+    }
+
+    .lead {
+      font-size: 19px;
+      max-width: 62ch;
+      margin: 0 0 28px;
+    }
+
+    .eyebrow {
+      color: var(--warm);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+      margin: 0 0 30px;
+    }
+
+    article {
+      background: #303030;
+      padding: 20px;
+      border: 1px solid #414141;
+      border-radius: 8px;
+    }
+
+    article span {
+      color: var(--blue);
+      font-size: 13px;
+    }
+
+    article h3 {
+      margin-top: 8px;
+    }
+
+    article p {
+      font-size: 15px;
+      margin-bottom: 0;
+    }
+
+    kbd,code {
+      font: 14px Consolas,monospace;
+      color: #e6e6e6;
+      background: #1b1b1b;
+      border: 1px solid #444;
+      border-radius: 4px;
+      padding: 2px 5px;
+      overflow-wrap: anywhere;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      text-align: left;
+    }
+
+    td,th {
+      border-bottom: 1px solid #414141;
+      padding: 9px 14px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #303030;
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--m);
+    }
+
+    td:first-child {
+      color: var(--t);
+    }
+
+    li {
+      margin: 5px 0;
+    }
+
+    .callout {
+      margin: 20px 0;
+      border-left: 3px solid var(--warm);
+      padding: 11px 18px;
+      background: #302e2b;
+      color: #d4d1cd;
+    }
+
+    details {
+      border-bottom: 1px solid #434343;
+      padding: 12px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    footer {
+      color: #929292;
+      font-size: 14px;
+    }
+
+    @media (max-width:760px) {
+      nav {
+        display: none;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      th,td {
+        padding: 7px;
+      }
+
+      body {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+      <defs>
+        <linearGradient id="warm" x1="0" y1="0" x2="0.2" y2="1">
+          <stop stop-color="#ffbc66"/><stop offset="1" stop-color="#ff7b27"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#warm)" d="M3 18Q2 14 6 14H18Q22 14 23 18L32 55L43 28Q45 24 48 24H56L63 52L75 18Q76 14 80 14H92Q95 14 94 18L71 78Q70 82 66 82H58Q55 82 54 78L46 52L36 78Q35 82 31 82H23Q19 82 18 78Z"/>
+      <path fill="#8fcaff" d="M55 13H66L60 30Z"/>
+    </svg>
+    <strong>Warp</strong><span>1.15.2 &nbsp; / &nbsp; Windows x64</span>
+    <nav>
+      <a href="#input">Input</a><a href="#panorama">360°</a><a href="#colmap">COLMAP</a><a href="#quality">Training</a><a href="#inspect">Navigate</a><a href="#edit">Edit</a><a href="#save">Export</a><a href="#mcp">MCP</a><a href="#help">Troubleshooting</a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">
+      Warp Aligns and Reconstructs Places
+    </div>
+    <h1>From a scan to a 3D splat</h1>
+    <p class="lead">Place <strong>Warp.exe</strong> in a writable folder. On first launch,
+      approve the download of about 933 MiB of third-party packages. Setup verifies each package and
+      installs it beside the executable. After setup, you can work offline.</p>
+    <div class="cards">
+      <article>
+        <span>01 &nbsp; RECONSTRUCT</span>
+        <h3>Choose a scan</h3>
+        <p>Choose <b>New scan</b> for a video or selected photos. For a folder, choose <b>File → Import
+          photo folder</b>. For an existing alignment, choose <a href="#colmap">Import COLMAP solve…</a>.</p>
+      </article>
+      <article>
+        <span>02 &nbsp; INSPECT</span>
+        <h3>Generate and move</h3>
+        <p>Under <b>Training</b>, choose <b>Warpspeed</b> or <b>Brush</b>. Select <b>Generate splat</b>.
+          The viewport opens when a model is saved. Drag to orbit and double-click a surface to focus.</p>
+      </article>
+      <article>
+        <span>03 &nbsp; EXPORT</span>
+        <h3>Save the result</h3>
+        <p>When training finishes, open <b>Export</b>. Choose <b>PLY</b> for the full model or
+          <b>.splat</b> for a smaller file. Keep the project for the camera track.</p>
+      </article>
+    </div>
+    <div class="callout">
+      <strong>Already have a splat?</strong> Choose <b>Open splat</b> and select a Gaussian PLY, a standard
+        32-byte .splat file, or a Warp project. You can also drop a file onto the Windows executable.
+    </div>
+    <section id="input">
+      <h2>Set up the cameras</h2>
+      <p>Use one lens with fixed zoom and a static scene. Walk sideways or around the subject so the camera
+        moves in space. Maintain substantial overlap, avoid abrupt cuts, and use sharp, well-lit frames. A
+        stationary pan supplies little depth information.</p>
+      <ul>
+        <li><strong>Video.</strong> Select one continuous clip. Choose start and end
+          times in seconds and the number of views. The preview slider checks the source. The sampling
+          interval excludes the end time.</li>
+        <li><strong>Photos.</strong> Select at least 12 distinct overlapping stills with a common aspect
+          ratio and orientation. Warp sorts by folder and natural filename order. Check <b>Review input
+          order</b>. Lowering Views samples across the list. Large folders are limited to 3,000 sampled
+          photos.</li>
+        <li><strong>Camera.</strong> Enter focal lengths or a horizontal field of view if available. Pixel
+          values apply after rotation and resizing, at the <b>staged resolution</b>. By default, X and Y
+          have the same focal length and the principal point is centered. The top-left pixel center is
+          (0.5, 0.5).</li>
+        <li><strong>Auto from matches.</strong> Warp fits a shared focal length from image matches and
+          checks agreement across view pairs. If the evidence is weak, it falls back to a consistent EXIF
+          estimate or 1.2 times the long image edge. See the activity log for the decision. Manual focal
+          and field-of-view settings stay fixed. A pinhole model cannot absorb zoom or strong fisheye
+          distortion.</li>
+        <li><strong>Use extra frames for motion.</strong> The sampler may take extra observations between
+          the requested times in fast or poorly matched stretches. These help estimate cameras. Only the
+          requested, verified images enter training and the exported training data. The view count sets the
+          training budget.</li>
+        <li><strong>Require every training view.</strong> Enable this to stop if any distinct requested
+          image cannot be placed. By default, Warp may proceed with at least 90% of the requested training
+          views and at least 12 images. A gap over 5% of the sequence, rounded up with a two-view minimum,
+          stops the run. The path, training subset and sparse seed must pass geometric checks in either
+          mode. Duplicate images are reported separately.</li>
+      </ul>
+      <div class="callout">
+        <strong>Checking a run.</strong> Open <b>Inspect → Reconstruction</b> for the lens estimate, camera
+          count and recovered views. Under <b>Export → View coverage</b>, save a CSV with each timestamp,
+          whether the view was requested, its recovery status and the number of verified seed observations.
+          The same report is stored in <code>scene/coverage.csv</code> in new custom projects.
+      </div>
+    </section>
+    <div class="callout">
+      <strong>Automatic video lens recovery</strong>
+      <p>Leave <b>Lens → Auto from matches</b> and the default centered principal point selected.
+        If straight lines bow near the edges of a wide-angle recording, Warp can estimate a shared
+        correction before placing the cameras. It can also check a failed camera path for distortion
+        or changes in effective focal length and image center. Warp uses the existing matches and
+        checks corrections on separate feature tracks. Manual lens, field of view and image-center
+        settings stay fixed.</p>
+      <p>The correction must improve reserved tracks and pass the geometry checks before and after
+        remapping. It preserves the frame timestamps and output dimensions. Some of the outer image area
+        can be trimmed. <b>Inspect → Reconstruction</b> reports the area retained and the focal lengths.
+        The two axes may use different pixel scales. Exported camera poses belong to the corrected training images. Use the dataset ZIP if
+        you need cameras and matching images together. Original frames remain in <code>staged</code>.</p>
+      <p>If the check fails, look for <code>scene/poses/video_lens.json</code> and
+        <code>scene/poses/wide_lens.json</code>. More frames do
+        not necessarily help with lens changes. Severe zooms, camera switches, cuts, motion blur, weak
+        parallax or moving objects may still stop recovery.</p>
+    </div>
+    <section id="panorama">
+      <h2>Stitched 360° video <small>Beta</small></h2>
+      <p>Use a level, monoscopic 2:1 equirectangular video. The camera should move through
+        the space. Export two raw fisheye views as one stitched panorama first.</p>
+      <ol>
+        <li>Open the video. Warp selects <b>Stitched 360° video</b> for tagged spherical clips.
+          Check this option for an untagged 2:1 panorama. Leave it off for a flat video.</li>
+        <li>Choose the time interval and <b>Positions</b>. Each position supplies six overlapping
+          views from a single camera center. Increase positions when the walk includes fast turns.
+          <b>Face limit</b> caps the long edge of each square view.</li>
+        <li>Leave <b>Exclude camera operator and pole</b> on for a handheld capture. It can miss
+          moving shadows or mistake a nearby object for the operator. Disable it to keep every pixel.
+          The original camera images are never painted over.</li>
+        <li>Select <b>Generate splat</b>. This mode uses Warpspeed. The step budget must allow
+          every training view at least one turn. Watch the free VRAM estimate.</li>
+      </ol>
+      <p><b>Space</b> follows one forward direction per physical position. <b>Use saved cameras</b>
+        retains the masks. The standard training ZIP contains all face images, including any
+        people in them. The detection feature is not a privacy filter.</p>
+    </section>
+    <section id="colmap">
+      <h2>Import a COLMAP solve</h2>
+      <p>Already aligned your photos in RealityScan, COLMAP or another tool? Export the registration
+        in COLMAP format, with its original or matching undistorted photographs. Keep the camera
+        tables and photos from the same export together.</p>
+      <ol>
+        <li>Select <b>File → Import COLMAP solve…</b> (<kbd>Ctrl+Shift+M</kbd>) or drop the export
+          folder or one model table into Warp. Extract ZIP files first.</li>
+        <li>Select the project root or a sparse model such as <code>sparse/0</code>. Flat exports also
+          work. If there are several components, choose one. Both binary and text tables are supported.</li>
+        <li>If needed, choose the photo folder containing the paths in <code>images.bin</code> or
+          <code>images.txt</code>. Use <b>Change photo folder…</b> to relink. Each image must have
+          the expected pixel dimensions. Subfolders and spaces in names are supported.</li>
+        <li>Check <b>Review selected views</b> and the estimated GPU memory. Set <b>Long edge</b>,
+          choose Warpspeed and select <b>Generate splat</b>. The imported camera poses remain fixed.</li>
+      </ol>
+      <div class="callout">
+        <strong>Keep the manual alignment.</strong> With a supplied sparse cloud, Warp checks the
+          existing points and measured image links. Untracked points contribute geometry and color
+          only. <b>Build seed from photos</b> measures new tracks and triangulates them using the
+          same cameras. It turns on automatically when there is no point cloud.
+      </div>
+      <h3>Lens settings and scale</h3>
+      <p>Supported models include SIMPLE_PINHOLE, PINHOLE, SIMPLE_RADIAL, RADIAL, OPENCV, FULL_OPENCV,
+        SIMPLE_RADIAL_FISHEYE, RADIAL_FISHEYE and OPENCV_FISHEYE. Warp rectifies distorted images to
+        forward pinholes. This can trim the field of view. For other lenses, export undistorted
+        PINHOLE images from the source tool. Direct equirectangular input is unsupported.</p>
+      <p>Each lens keeps its own calibration. Warp scales the photos into a common training raster.
+        Export the training dataset to get the matching pinholes and photographs. Very large world
+        coordinates can require a local origin. Warp records this offset in both camera exports
+        and in <code>scene/colmap.json</code> so you can restore the original coordinates.</p>
+      <h3>Large projects</h3>
+      <p>Warpspeed can use 12 to 3,000 selected imported views if memory allows. Plan at least one
+        training step per view so each photo gets a turn. Reduce image size first to keep camera coverage. Reducing
+        Views samples across ascending image IDs. A lower Seed limit leaves room for growth during
+        training. Warp samples clouds above that limit and reports the count under Inspect.</p>
+      <p><b>Export → View coverage</b> lists original photo names and IDs, selected views and retained
+        links. The original export stays untouched. The new project contains the prepared input
+        for future training runs.</p>
+    </section>
+    <section id="quality">
+      <h2>Choose the training engine</h2>
+      <h3>Warpspeed · CUDA</h3>
+      <p>Warpspeed is the default training engine in Warp 1.15.2. Your training and save choices are
+        remembered. Use <b>Fast</b> for a 4,000-step first result or <b>Balanced</b> for 6,000 steps. Both
+        include the final color pass. <b>Preview</b> uses 1,000 steps and skips this pass.</p>
+      <div class="callout">
+        <strong>Auto Train or Custom?</strong>
+        <p>Open <b>Training → Quality</b> and choose <b>Auto Train</b> to let Warp decide when to stop.
+          <b>Max steps</b> is a ceiling, initially 30,000. Warp checks how closely the model matches
+          the same training views every 500 steps. When gains in color, detail and coverage stay
+          small, it saves the result. A short budget can reach its limit first. See
+          <b>Inspect → Training result</b> for the reason.</p>
+        <p>Choose <b>Custom</b> to run an exact number of updates. Type a whole number such as
+          12,345. The arrows move by 500, but your number is kept exactly. Editing Steps in a fixed
+          preset selects Custom. Editing Max steps in Auto Train keeps automatic stopping active.</p>
+        <p>One step uses one training view. One complete pass visits each view once.
+          With 500 views, 10,000 steps allow 20 passes. Custom accepts 1 to 2,147,483,647 steps.
+          A very short run may never reach some cameras. More steps do not repair incorrect camera
+          poses. Auto Train estimates progress on your photographs and cannot guarantee a particular
+          result on unseen views.</p>
+      </div>
+      <div class="callout">
+        <strong>How many splats?</strong>
+        <p>Start with <b>Balanced</b>, <b>600,000</b> and <b>Final only</b>.
+          A new workspace starts with <b>Auto Splat</b> checked and <b>Recovery</b> set to <b>Bounded</b>.
+          Warp can remove redundant splats and reuse weak ones for finer detail.</p>
+        <p>Before removing a group, Warp checks sampled views for gaps and lost depth support.
+          After an approved late removal, surviving splats shrink more slowly and get extra
+          depth guidance where the measurements agree. The late check needs tracked depth,
+          at least 18 views and time for another full pass. Warp may keep every proposed splat.</p>
+        <p>Try <b>Original depth</b> if a sparse scan loses fine edges.
+          It keeps the checks and gentler shape updates at the original depth weight.
+          <b>Off</b> restores the earlier Auto Splat behavior.
+          Uncheck <b>Auto Splat</b> to use the original Warpspeed allocation and color settings.</p>
+        <p>Auto Splat works with all Warpspeed quality settings and fits finer color detail
+          from step 4,000. Your step count or Auto Train ceiling stays the same. Check thin surfaces
+          and dark areas from several angles. The test can miss a weak patch. Choose <b>Use saved
+          cameras</b> for a separate fit. Existing PLY files keep their original appearance.</p>
+        <p>Look under <b>Inspect → Training result</b> for the final count, recovery status and updates after removal.
+          Try <b>Use saved cameras</b> to change just the limit or the checkbox. A 600,000-splat
+          PLY takes about 142 MB. A full two-million-splat PLY takes about 472 MB. Larger budgets
+          can increase training time and still give a similar image.</p>
+      </div>
+      <div class="callout">
+        <strong>Large sites and thin surfaces</strong>
+        <p>Leave <b>Spatial tiles</b> on <b>Automatic</b>. On larger sites, Warp can skip groups
+          outside the camera while keeping a single model across their boundaries. For sites with
+          many distinct areas try <b>Custom</b> and a 3,000,000 limit. The full model must still
+          fit in GPU memory. A 5,500,000-splat PLY can take about 1.30 GB.</p>
+        <p><b>Protect thin surfaces</b> checks visible layers when Warp refines color, starting at
+          4,000 steps. Where multiple cameras agree, it strengthens weak opacity and compensates
+          color on the exported copy. It does not move or enlarge splats. Turn it off for intentional
+          transparency. <b>Clear view</b> is a separate display control.</p>
+        <p>Use <b>Inspect → Training result</b> to check the route and adjustment count. Use
+          <b>Use saved cameras</b> for a new fit of an earlier scan. Existing models stay as saved.</p>
+      </div>
+      <p>On longer videos Warp can measure features in finished images while decoding the rest.
+        Every image and camera must still pass verification before training starts.</p>
+      <p>For ordinary scans choose 12–600 training views. Imported COLMAP solves support up to 3,000.
+        The <b>Long edge</b> setting controls the size of the training images. An 8K video can supply
+        1,920 × 1,080 views. Choose 1,280 for a smaller working image. The splat limit is
+        50,000–5,500,000 splats. Above two million choose <b>Auto Splat</b> with
+        <b>Automatic</b> or <b>Always tile</b>. The separate seed limit is two million. Warpspeed uses the verified images at
+        their staged size and SH degree 3. It adjusts splat sizes using camera distance, uses observations
+        throughout fitting, and estimates distant colors when it finds sufficient boundary support.</p>
+      <p><b>Final only</b> is fastest. There is no intermediate model if interrupted. <b>Checkpoints</b>
+        opens previews as they are saved and keeps the latest two unless you enable <b>Keep every
+        checkpoint</b>. <b>Save every</b> accepts any whole interval of 500 or more. For example,
+        saving every 5,000 on a 12,345-step Custom run writes steps 5,000, 10,000 and 12,345. A saved
+        PLY lets you open the model. It does not contain optimizer state. Each save from 4,000 steps
+        onward includes a color pass over the training views. A
+        long pause on first use may be local shader compilation. <b>Finish now</b> asks Warpspeed to write
+        the current fit and stop. <b>Cancel</b> stops the worker and keeps completed saves.</p>
+      <h3>Reuse a camera solution</h3>
+      <p>Click <b>Use saved cameras…</b> under Source or choose <b>Run → Retrain open project</b> for a
+        Warp scan that already contains its verified images, cameras and tracks. Select the original
+        <code>project.warp</code>, choose a trainer and select <b>Generate splat</b>. A new folder receives
+        an independently checked copy of those inputs. For an exported training ZIP, extract it and use
+        <b>Import COLMAP solve…</b>. A standalone PLY or viewer-only project lacks the training dataset.</p>
+      <p>If Warpspeed stops after verification, <b>Set up Brush retry</b> reuses the saved solve. Review
+        the options and click <b>Generate splat</b> when ready. Select Brush for larger image sets, other
+        harmonic degrees or a different training resolution.</p>
+      <div class="callout">
+        <strong>Balance exposure · experimental</strong>
+        <p>For a custom video with changes in lighting or camera exposure, turn this on before generating.
+          Warp estimates brightness differences from shared training tracks. It tests the correction on
+          separate tracks. If they do not agree, it keeps the original images. A successful correction
+          writes a separate training copy under <b>balanced</b> and may make dark shots lighter or bright
+          shots darker. It preserves the input video, the original frames, camera poses and seed locations.
+          Allow extra disk space for another set of JPEGs. This setting is off by default. To compare
+          brightness on a balanced project, choose a camera on the track and enable <b>Inspect → Viewport →
+          Match recorded brightness</b>. That option reverses the saved curve at recorded cameras only.
+          Free angles retain the balanced appearance.</p>
+      </div>
+      <p>Both trainers use the same verified cameras. For a new scan, Warp estimates positions using feature
+        measurements and matching from COLMAP. You can also train from an existing solution.</p>
+      <h3>Brush · 0.3.0</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Preset</th>
+            <th>Steps</th>
+            <th>Max size</th>
+            <th>Splat limit</th>
+            <th>SH degree</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Preview</td>
+            <td>1,000</td>
+            <td>1,280 px</td>
+            <td>200,000</td>
+            <td>2</td>
+          </tr>
+          <tr>
+            <td>Balanced</td>
+            <td>6,000</td>
+            <td>1,920 px</td>
+            <td>600,000</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td>Fine</td>
+            <td>12,000</td>
+            <td>1,920 px</td>
+            <td>600,000</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Use <b>Preview</b> to check coverage. <b>Balanced</b> is the default. Adjust the numbers to make a
+        custom run. Higher SH degrees store more view-dependent color. The splat limit controls
+        densification.</p>
+      <p>With Brush, progress advances when a complete PLY is saved. <b>Finish now</b> keeps the latest
+        complete model. <b>Cancel</b> stops the run and leaves completed checkpoints in place. The two
+        latest completed saves are retained by default. Keeping every checkpoint can consume several
+        gigabytes.</p>
+    </section>
+    <section id="inspect">
+      <h2>Move through the scene</h2>
+      <div class="callout">
+        <strong>Inspect → Training result</strong>
+        <p>Open the project file to see the engine, saved steps and layer counts. When an estimated
+          background exists, choose <b>Include</b> for the whole scene, <b>Highlight</b> to see the
+          estimate in teal or <b>Hide</b> to inspect the learned geometry alone. Distant colors outside the
+          photographs are estimates. They may contain seams or soft patches. The view stays in place when
+          changing this control.</p>
+        <p>To export the model without the extension, select <b>Hide</b> and leave <b>Apply active 3D
+          filters</b> selected in Export. The highlight itself never changes the PLY or compact splat
+          colors. Opening a PLY on its own does not carry the boundary between layers.</p>
+      </div>
+      <div class="callout">
+        <strong>Floaters</strong>
+        <p>For the demo, use <b>Viewpoint</b> to jump between saved free angles. Choose <b>File → Open
+          exposure comparison</b> to switch to the second training run when present. In <b>Inspect</b>,
+          press <kbd>V</kbd> with the viewport focused to compare <b>Clear view</b> against the original.
+          Drag Strength to reduce the effect. The first time you enable it on a model, the app checks
+          nearby 3D centers, spacing, width, opacity and local orientation in the background. Clear view
+          reduces a candidate only when there is a supported surface clearly behind it. It keeps broad
+          splats at that surface and avoids promoting distant detail through it.</p>
+        <p>Enable <b>Highlight affected areas</b> to see the change in amber. A stronger tint means the
+          renderer reassigned more foreground weight at that pixel. The tint is saved in PNG snapshots
+          while enabled. A weakly reconstructed region may retain haze. An isolated translucent object can
+          be hard to distinguish from a floater.</p>
+        <p><b>Protect recorded views</b> fades the correction near the original camera path. If the
+          viewport says “Protected”, orbit or dolly away from the camera, or turn off protection to force
+          the effect. Without camera data, Clear view uses the selected strength everywhere. These display
+          settings affect the viewport and PNG snapshots only.</p>
+        <p><b>Inspect → Isolate geometry → Find surfaces</b> is a separate selection tool for export. It
+          starts with all geometry included. The optional <b>Surface only</b> slider is more aggressive
+          than Clear view. Move it right to reject more weakly supported geometry, or left to zero to
+          restore all centers. It can remove sky, thin structures, ground and distant scenery. Review the
+          result from several angles. <b>Reset cleanup</b> turns off both effects.</p>
+      </div>
+      <p>Click inside the viewport before using shortcuts. Use the left tool strip to choose what a left
+        drag does. The colored XYZ gizmo snaps the camera to an axis.</p>
+      <p><b>Keep orbit upright</b> is on by default. Drag sideways to circle your pivot and up
+        or down to change elevation. The camera stops one degree short of the top and bottom so
+        you cannot accidentally flip the scene. Turn this off in <b>View</b> or the right-click
+        menu for free rotation. Warp remembers your choice.</p>
+      <table>
+        <tbody>
+          <tr>
+            <td>Orbit</td>
+            <td>Left drag with Orbit selected, or middle drag</td>
+          </tr>
+          <tr>
+            <td>Level horizon</td>
+            <td><kbd>L</kbd> straightens the current view without moving the pivot or changing zoom.
+              Select Roll and drag sideways to tilt deliberately.</td>
+          </tr>
+          <tr>
+            <td>Pan</td>
+            <td><kbd>Shift</kbd> + drag or right drag</td>
+          </tr>
+          <tr>
+            <td>Dolly / change lens</td>
+            <td>Wheel or <kbd>Ctrl</kbd> + drag / <kbd>Ctrl</kbd> + wheel</td>
+          </tr>
+          <tr>
+            <td>Focus on a surface</td>
+            <td>Double-click or <kbd>F</kbd> under the cursor</td>
+          </tr>
+          <tr>
+            <td>Walk</td>
+            <td><kbd>W A S D</kbd> and <kbd>Q E</kbd> for down and up. Hold Shift to move faster.</td>
+          </tr>
+          <tr>
+            <td>Reset / frame scene</td>
+            <td><kbd>Home</kbd> / <kbd>.</kbd></td>
+          </tr>
+          <tr>
+            <td>Change direction</td>
+            <td>Click a gizmo axis, use <kbd>1</kbd> <kbd>3</kbd> <kbd>7</kbd>, or press <kbd>Ctrl +
+              6</kbd> for the opposite side.</td>
+          </tr>
+          <tr>
+            <td>Camera track</td>
+            <td>Scrub the strip, use <kbd>←</kbd> and <kbd>→</kbd> or play with <kbd>Space</kbd>. The
+              thumbnails show source frames. The viewport renders the model through the recovered
+              poses.</td>
+          </tr>
+          <tr>
+            <td>Grid / camera path</td>
+            <td><kbd>G</kbd> / <kbd>C</kbd></td>
+          </tr>
+          <tr>
+            <td>Save viewpoint</td>
+            <td><kbd>Ctrl + B</kbd>. Open <b>Inspect → Saved views</b> to return to it.</td>
+          </tr>
+          <tr>
+            <td>Maximize / restore</td>
+            <td><kbd>Ctrl + Space</kbd> / <kbd>Esc</kbd></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Use <b>Inspect</b> to switch between Gaussian, point-center and depth views. Exposure, splat size
+        and color controls affect the display and snapshots. The camera path, grid and guides are overlays.
+        World units are relative.</p>
+      <p><b>Crop &amp; opacity</b> filters splats by center and opacity. The initial box uses the 0.3rd and
+        99.7th percentiles on each axis. <b>Full extent</b> expands the box to all centers. <b>Clear
+        filters</b> resets the crop box and opacity cutoff. <b>Reset cleanup</b> resets the floaters
+        controls.</p>
+    </section>
+    <section id="edit">
+      <h2>Edit a splat</h2>
+      <p>Choose <b>Open splat</b> and open a Warp project, a Gaussian PLY, a compact SPLAT or a
+        <b>.warpedit</b> document. Choose the <b>Edit</b> tab between Inspect and Export.
+        You can work on an existing model without training again.</p>
+      <h3>Remove a floater</h3>
+      <ol>
+        <li>Press <b>B</b> over the viewport. Drag over the unwanted splats. Adjust brush radius
+          with <b>[</b> and <b>]</b>. The selected splats turn orange.</li>
+        <li>Orbit with the middle mouse button. Keep <b>X-ray</b> off for the front surface.
+          Hold <b>Shift</b> to add, <b>Ctrl</b> to subtract, or both to keep just the intersection.</li>
+        <li>Press <b>Ctrl + H</b> to hide the selection temporarily and check for holes.
+          <b>Ctrl + Z</b> brings the selection back. Press <b>Delete</b> when satisfied.
+          Use <b>Restore deleted</b> to recover all deleted splats on the active layer.</li>
+      </ol>
+      <p>When a large, faint ellipse is hard to reach, lower <b>Front alpha</b>. To pick its edge
+        through other surfaces, enable <b>X-ray</b> and choose <b>Footprints</b>. Check the selection
+        from another angle before deleting. <b>H</b> locks a selection against accidental changes.
+        <b>Shift + H</b> unlocks the splats in the active layer.</p>
+      <h3>Crop with a box or sphere</h3>
+      <p>Press <b>X</b> over the viewport or open <b>Edit → 3D selection</b>.
+        Choose a shape in the floating toolbar. Turn on <b>Preview</b> to tint the inside cyan.
+        You can orbit with the middle button while the shape stays in place.</p>
+      <ul>
+        <li><b>Move (T)</b> lets you click a surface to place the center. Drag the center or a
+          colored arrow to move, or Ctrl + drag up and down to adjust depth.</li>
+        <li><b>Resize (U)</b> shows handles. Drag a face or a corner of a box, or the rim of a sphere.
+          Hold Shift on a box face to keep the center fixed. Alt + wheel scales either shape.</li>
+        <li><b>Turn (Y)</b> rotates the box with colored rings. Shift snaps to 15° increments.
+          Use <b>Frame volume</b> beside the floating tools to orbit around its center.</li>
+      </ul>
+      <p>With <b>Replace</b> selected, press <b>Enter</b> for inside or <b>Shift + Enter</b>
+        for outside. A splat belongs to the inside when its center is inside or on the boundary.
+        Only editable splats in the active layer participate. <b>I</b> inverts a selection.
+        To keep what is inside, select Outside and press <b>Ctrl + H</b> to hide the rest.
+        Inspect the result from another angle before export.</p>
+      <p>Press <b>Esc</b> to cancel a drag or leave 3D selection before using the transform
+        controls on the model. Press <b>Ctrl + S</b> to remember the shape in a .warpedit document.
+        Moving the guide alone does not trigger a save prompt. The wireframe and cyan preview
+        stay out of all exports.</p>
+      <h3>Adjust a region or assemble a scene</h3>
+      <p>The <b>+</b> in Layers adds a PLY or SPLAT. <b>Separate</b> puts a selection on a new layer.
+        Use the layer menu to rename, isolate or merge. A locked layer stays visible during export.
+        The eye hides it from both the viewport and geometry exports.</p>
+      <p><b>T</b> moves, <b>Y</b> rotates and <b>U</b> scales. Use the handles or enter values.
+        Use <b>Color &amp; opacity</b> for changes that carry over to a PLY. Adjustments affect
+        the selection or, with no selection, every editable splat in the active layer.
+        <b>Apply</b> commits a preview and <b>Cancel</b> discards it. Changing tools applies it.</p>
+      <p>Use <b>M</b> to measure two points in scene units. Set a known length to change scale,
+        or pick three points in Plane mode to align a surface. The original camera track stays fixed.
+        The shortcut guide under <b>Help</b> lists the other selection and navigation tools.</p>
+      <p><b>Ctrl + S</b> saves an editable document. <b>Ctrl + E</b> opens Export. Hidden and
+        deleted splats stay out of geometry exports. <b>Only selected splats</b> exports a smaller
+        part. An enabled 3D filter narrows the result further. Selection colors and guides stay out
+        of the saved image.</p>
+    </section>
+    <section id="save">
+      <h2>Export or reopen</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td><b>.warpedit</b></td>
+            <td>Save with Ctrl + S. Includes all layers, locks, hidden and deleted rows, current
+              selection, bookmarks and playback cameras. Undo history ends when you close the scene.
+              Keep the original Warp project for the training images and camera exports.</td>
+          </tr>
+          <tr>
+            <td><b>PLY</b></td>
+            <td>3D Gaussian positions, scales, rotations, opacities and all available spherical harmonics.
+              A full, unchanged PLY can be copied byte-for-byte.</td>
+          </tr>
+          <tr>
+            <td><b>.splat</b></td>
+            <td>32 bytes per splat. Float centers and scales, base color, 8-bit opacity and rotation.
+              View-dependent SH detail is lost. Saving this file back to PLY cannot restore it.</td>
+          </tr>
+          <tr>
+            <td><b>CSV / NPZ</b></td>
+            <td>Camera centers, world-to-camera rotations and intrinsics. The NPZ stores matrices and image
+              names. Available with camera data.</td>
+          </tr>
+          <tr>
+            <td><b>Dataset ZIP</b></td>
+            <td>Staged training images and sparse camera / point files from generated projects. This
+              includes the photographs. It contains no trained splat.</td>
+          </tr>
+          <tr>
+            <td><b>PNG</b></td>
+            <td>Current viewport with display settings and background, without the controls or guides.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Use <b>Apply active 3D filters</b> to save the displayed subset. Leave it unchecked for the whole
+        model. The Surface only selection, opacity cutoff and crop are included. Clear view, its amber
+        overlay, display exposure and radius changes apply to the viewer and snapshots only.</p>
+      <p>Each run creates a timestamped folder in <code>Projects</code> beside the executable unless you
+        set a different project location. Open <code>project.warp</code> to recover the model, camera path
+        and dataset links. Keep this folder together. The <code>models</code> folder contains the trained PLY
+        files. Local preferences and saved viewpoints are kept in <code>Settings</code>.</p>
+      <p>Standalone models typically have no cameras. On this installation, the last export angle is
+        remembered for the same set of centers. For other clouds Warp estimates an initial view. You can
+        roll, orbit or switch to the opposite side if it opens at an unusual angle.</p>
+    </section>
+    <section id="mcp">
+      <h2>Generate splats from a workflow</h2>
+      <p>A local Model Context Protocol client can run Warp without opening the editor. The same
+        worker solves cameras, verifies the scene and trains the model. An independent job host
+        keeps the work running when a client disconnects.</p>
+      <ol>
+        <li>Open <b>Run → MCP workflows</b>. Create the local profile if needed. Choose
+          <b>Start host</b> and wait for <b>Running</b>.</li>
+        <li>Use <b>Copy client JSON</b> and paste it into your trusted MCP client's configuration.
+          For separate fields, use the absolute path to <code>Warp.exe</code> plus the arguments
+          <code>--mcp</code>, <code>--profile</code> and <code>local</code>.</li>
+        <li>Open the input folder. Copy a video or a folder of ordered photos into it. Your other
+          projects remain separate. You can now close the desktop.</li>
+        <li>Ask the client to call <code>warp_plan</code> with the capture's relative name.
+          Review the engine, resolution, views, steps and expected outputs before approving
+          <code>warp_submit</code>. Keep its job ID.</li>
+        <li>Use <code>warp_status</code> and <code>warp_artifacts</code> to find the finished PLY
+          and project. The default output folder is <code>Automation/local/Results</code> beside
+          the executable. Disconnect clients before stopping the job host.</li>
+      </ol>
+      <p>With no desktop, initialize once with <code>Warp.exe --mcp-init --profile local</code>.
+        Start an independent host using <code>Warp.exe --job-host --profile local</code> and
+        stop it when idle using <code>Warp.exe --stop-job-host --profile local</code>.
+        An automatic host can start where allowed by the client. If you see
+        <b>HOST_REQUIRED</b>, start the independent host first.</p>
+      <p>Only grant access to dedicated folders. The operator controls permissions in
+        <code>Automation/Profiles/local.json</code>. Dataset ZIP exports include photos and require
+        explicit permission. No HTTP listener is opened. The <b>Setup guide</b> in the workflows
+        window includes the full tool reference, request examples and recovery steps.</p>
+    </section>
+    <section id="help">
+      <h2>Troubleshooting</h2>
+      <details open>
+        <summary>System and storage</summary>
+        <p>Use 64-bit Windows, .NET Framework 4.8 and a driver with OpenGL 4.3 or newer.
+          Warpspeed requires an NVIDIA GPU with a compatible CUDA driver. The tested system has
+          a 16 GB RTX 4060 Ti. Project size, image count and training settings affect memory use.
+          Reserve about 3 GB for setup, plus several GB per project. Choose a writable folder with
+          a short path. Python is included.</p>
+      </details>
+      <details>
+        <summary>Some cameras could not be registered</summary>
+        <p>Open <b>Run → View activity log</b> or press <kbd>Ctrl + L</kbd>. Review the input order and
+          focal length, select a continuous interval and increase overlap. Enable extra motion frames for
+          sparse video. If recovery cannot establish enough reliable views or the path fails its
+          consistency check, Warp stops before fitting. Diagnostics stay in the run folder. To retry a
+          failed 1.0 project, re-import the original input and generate a new scene.</p>
+      </details>
+      <details>
+        <summary>The viewport is empty or sluggish</summary>
+        <p>Check the eye icon beside Gaussian splat, clear filters, and press Home. Use a recovered camera
+          on the track. Set <b>Inspect → Resolution</b> to 75% or 50% while moving. Try Preview with a
+          smaller splat limit for memory pressure. A scan cannot reliably show surfaces that were never
+          captured.</p>
+      </details>
+      <details>
+        <summary>Moving the app and sharing files</summary>
+        <p>To set up another PC, copy <b>Warp.exe</b> to a writable folder and launch it there.
+          For offline setup, prepare the <code>Warp packages</code> folder as described in the
+          build guide. Keep Projects, Automation, Cache, Exports, Settings and Diagnostics private.
+          The executable is unsigned. See Help → Third-party notices for the components.</p>
+      </details>
+    </section>
+    <footer>
+      Warp 1.15.2 &nbsp; · &nbsp; Local Windows build &nbsp; · &nbsp; Use Help → Third-party notices for
+        included software details.
+    </footer>
+  </main>
+</body>
+</html>

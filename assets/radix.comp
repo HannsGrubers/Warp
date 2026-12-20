@@ -1,0 +1,58 @@
+#version 430 core
+// Each digit takes a histogram pass and a scatter pass with a prefix scan between them.
+
+// Stable 4-bit radix pass. A 256-bit membership mask per digit avoids reliance on
+// vendor-specific subgroups. Local ranks and global offsets preserve input order.
+layout(local_size_x = 256) in;
+
+layout(std430, binding = 3) writeonly buffer Order {
+    uint ids[];
+};
+
+layout(std430, binding = 4) readonly buffer Source {
+    uvec2 inputKeys[];
+};
+
+layout(std430, binding = 5) writeonly buffer Dest {
+    uvec2 outputKeys[];
+};
+
+layout(std430, binding = 6) buffer Prefix {
+    uint counts[];
+};
+
+uniform uint shift, count;
+uniform int scatter;
+shared uint masks[128];
+
+void main() {
+    uint lane = gl_LocalInvocationIndex, index = gl_GlobalInvocationID.x;
+    if (lane < 128u)
+        masks[lane] = 0u;
+    barrier();
+    uvec2 entry = index < count ? inputKeys[index] : uvec2(0);
+    uint digit = (entry.x >> shift) & 15u;
+    uint word = lane >> 5u, bit = 1u << (lane & 31u);
+    if (index < count)
+        atomicOr(masks[digit * 8u + word], bit);
+    barrier();
+    if (scatter == 0) {
+        if (lane < 16u) {
+            uint population = 0u;
+            for (uint j = 0u; j < 8u; ++j)
+                population += bitCount(masks[lane * 8u + j]);
+            counts[lane * gl_NumWorkGroups.x + gl_WorkGroupID.x] = population;
+        }
+    } else if (index < count) {
+        uint bucket = digit * gl_NumWorkGroups.x + gl_WorkGroupID.x;
+        uint rank = counts[bucket] + counts[gl_NumWorkGroups.x * 16u + (bucket >> 10u)];
+        for (uint j = 0u; j < 8u; ++j)
+            rank += j < word ? uint(bitCount(masks[digit * 8u + j])) : 0u;
+        rank += bitCount(masks[digit * 8u + word] & (bit - 1u));
+        // Emit final source indices on the eighth four-bit pass.
+        if (shift == 28u)
+            ids[rank] = entry.y;
+        else
+            outputKeys[rank] = entry;
+    }
+}

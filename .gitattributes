@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.onnx binary
+*.png binary
+*.ico binary
+notices/licenses/** -text
+notices/upstream/** -text
+app/panorama/*-LICENSE.txt -text
+*.cs linguist-language=C#
+*.cu linguist-language=CUDA
+notices/** linguist-vendored
+docs/MCP.html linguist-generated
+dev/runtime.lock.json linguist-generated

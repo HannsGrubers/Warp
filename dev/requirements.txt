@@ -1,0 +1,6 @@
+# Developer utilities only. The app and trainer do not import these packages.
+clang-format==23.1.5
+ruff==0.17.7
+Pygments==2.21.0
+markdown-it-py==4.3.0
+mdurl==0.1.2

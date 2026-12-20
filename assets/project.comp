@@ -1,0 +1,186 @@
+#version 430 core
+// One thread per splat. Transform world covariance to a screen-space ellipse.
+
+// One pass per Gaussian. A Cholesky factor of the projected covariance maps
+// the unit disk into the exact 2D ellipse, including foreshortening and skew.
+layout(local_size_x = 128) in;
+
+struct Gaussian {
+    vec4 position;
+    vec4 quaternion;
+    vec4 variance;
+};
+
+// Two packed vectors avoid alignment gaps in std430. Keep both shader declarations identical.
+struct Ellipse {
+    vec4 pixelAndAxis;  // Center xy and L00, L10.
+    vec4 shapeAndAlpha; // L11, cutoff radius, support, peak opacity.
+    vec4 color;         // Linear RGB and log depth relative to the orbit distance.
+};
+
+layout(std430, binding = 0) readonly buffer Source {
+    Gaussian g[];
+};
+
+layout(std430, binding = 1) readonly buffer Spherical {
+    float sh[];
+};
+
+layout(std430, binding = 2) writeonly buffer Projected {
+    Ellipse outData[];
+};
+
+layout(std430, binding = 7) readonly buffer Evidence {
+    vec2 supportInfo[];
+};
+
+// Project borrows binding 3 before the draw pass binds its sorted IDs.
+// Flag values match edit_model.py. Visibility affects every view, while
+// orange selection and blue protection tints are restricted to Edit.
+layout(std430, binding = 3) readonly buffer EditRows {
+    uint edits[];
+};
+uniform int editing, preview, highlights;
+// A volume preview is a viewport-only tint. The CPU computes exact selection
+// flags when the user accepts the shape. Picking and PNG rendering disable it.
+uniform int volumeMode;
+uniform mat3 worldToBox;
+uniform vec3 volumeCenter, volumeHalf;
+uniform mat3 turn, grade;
+uniform vec3 translation, gradeBias;
+uniform float worldScale, sizeScale, opacityScale;
+
+uniform vec3 center, rx, ry, rz, lowerLimit, upperLimit;
+uniform vec2 focal, screen, principal;
+uniform float radiusScale, exposure, minAlpha, nearClip, depthScale, maxSurface;
+uniform int count, mode, bases, directional, learnedCount, backgroundMode;
+
+vec3 coeff(int j) {
+    return vec3(sh[j], sh[j + 1], sh[j + 2]);
+}
+
+vec3 appearance(int i, vec3 d) {
+    // Viewer colors are splat-major, with RGB adjacent for each basis.
+    int off = i * bases * 3;
+    vec3 rgb = vec3(.5) + .282094792 * coeff(off);
+    if (directional == 0 || bases == 1)
+        return rgb;
+    float x = d.x, y = d.y, z = d.z, xx = x * x, yy = y * y, zz = z * z;
+    rgb += .488602512 * (-y * coeff(off + 3) + z * coeff(off + 6) - x * coeff(off + 9));
+    if (bases >= 9) {
+        rgb += 1.09254843 *
+               (x * y * coeff(off + 12) - y * z * coeff(off + 15) - x * z * coeff(off + 21));
+        rgb += .315391565 * (2. * zz - xx - yy) * coeff(off + 18) +
+               .546274215 * (xx - yy) * coeff(off + 24);
+    }
+    if (bases == 16) {
+        rgb += -.59004359 * y * (3. * xx - yy) * coeff(off + 27) +
+               2.890611443 * x * y * z * coeff(off + 30) -
+               .457045799 * y * (4. * zz - xx - yy) * coeff(off + 33) +
+               .373176333 * z * (2. * zz - 3. * xx - 3. * yy) * coeff(off + 36) -
+               .457045799 * x * (4. * zz - xx - yy) * coeff(off + 39) +
+               1.44530572 * z * (xx - yy) * coeff(off + 42) -
+               .59004359 * x * (xx - 3. * yy) * coeff(off + 45);
+    }
+    return rgb;
+}
+
+vec3 depthRamp(float z) {
+    float t = clamp(.5 + .37 * log2(z / depthScale), 0., 1.);
+    vec3 a = vec3(.992, .787, .374), b = vec3(.87, .216, .362), c = vec3(.272, .271, .637),
+         d = vec3(.064, .098, .153);
+    return mix(mix(a, b, smoothstep(0., .45, t)), mix(c, d, smoothstep(.60, 1., t)),
+               smoothstep(.35, .70, t));
+}
+
+void main() {
+    int index = int(gl_GlobalInvocationID.x);
+    if (index >= count)
+        return;
+    // Zero opacity also invalidates an ellipse cached by a preceding frame.
+    outData[index].shapeAndAlpha.w = 0.;
+    uint flags = editing != 0 ? edits[index] : 0u;
+    bool estimated = editing != 0 ? (flags & 16u) != 0u : index >= learnedCount;
+    if ((flags & 3u) != 0u || (estimated && backgroundMode == 0))
+        return;
+    vec4 data = g[index].position;
+    bool adjust = preview != 0 && (flags & 64u) != 0u;
+    if (adjust) {
+        data.xyz = turn * data.xyz * worldScale + translation;
+        data.w = min(data.w * opacityScale, 1.);
+    }
+    if (maxSurface > 0. && g[index].variance.w > maxSurface)
+        return;
+    vec3 offset = data.xyz - center;
+    float depth = dot(rz, offset), opacity = data.w;
+    if (depth < nearClip || opacity < max(.00392156863, minAlpha) ||
+        any(lessThan(data.xyz, lowerLimit)) || any(greaterThan(data.xyz, upperLimit)))
+        return;
+    vec2 slope = vec2(dot(rx, offset), dot(ry, offset)) / depth;
+    vec2 pixel = principal + focal * slope;
+    float extent = sqrt(2. * log(255. * opacity));
+    vec3 ellipseAxes;
+    vec2 supportWeights = supportInfo[index];
+    float guideWeight = supportWeights.x;
+    if (mode == 1) {
+        opacity = .96;
+        extent = 2.35;
+        ellipseAxes = vec3(.78 * radiusScale, 0., .78 * radiusScale);
+        if (any(greaterThan(abs(pixel - screen * .5), screen * .5 + extent * ellipseAxes.x)))
+            return;
+    } else {
+        vec2 limit = .65 * screen / focal;
+        slope = clamp(slope, -limit, limit);
+        vec4 q = g[index].quaternion;
+        float w = q.x, x = q.y, y = q.z, t = q.w;
+        mat3 orientation =
+            mat3(1. - 2. * (y * y + t * t), 2. * (x * y + w * t), 2. * (x * t - w * y),
+                 2. * (x * y - w * t), 1. - 2. * (x * x + t * t), 2. * (y * t + w * x),
+                 2. * (x * t + w * y), 2. * (y * t - w * x), 1. - 2. * (x * x + y * y));
+        if (adjust)
+            orientation = turn * orientation;
+        vec3 jx = (rx - slope.x * rz) * orientation * (focal.x * radiusScale / depth);
+        vec3 jy = (ry - slope.y * rz) * orientation * (focal.y * radiusScale / depth);
+        vec3 variance = g[index].variance.xyz;
+        if (adjust)
+            variance *= sizeScale * sizeScale;
+        float xx = dot(jx * variance, jx) + .3, xy = dot(jx * variance, jy),
+              yy = dot(jy * variance, jy) + .3;
+        vec2 span = sqrt(vec2(xx, yy));
+        if (any(greaterThan(abs(pixel - screen * .5), screen * .5 + extent * span)))
+            return;
+        if (isinf(xx + yy) || isnan(xx + yy) || max(span.x, span.y) > 32. * max(screen.x, screen.y))
+            return;
+        // Lower Cholesky factor in the order L00, L10, L11.
+        float crossTerm = xy / span.x;
+        ellipseAxes = vec3(span.x, crossTerm, sqrt(max(.000001, yy - crossTerm * crossTerm)));
+        // Size alone is not a removal test. The guide estimates support from
+        // actual neighbors, independent of the footprint at this camera.
+    }
+    vec3 direction = normalize(offset);
+    if (adjust)
+        direction = transpose(turn) * direction;
+    vec3 rgb = appearance(index, direction);
+    if (adjust)
+        rgb = grade * rgb + gradeBias;
+    rgb = mode == 2 ? depthRamp(depth) : max(rgb, vec3(0.)) * exposure;
+    if (estimated && backgroundMode == 2)
+        rgb = vec3(.08, .96, .77);
+    if ((highlights == 1 || highlights == 2) && (flags & 8u) != 0u)
+        rgb = mix(rgb, vec3(1., .45, .035), .72);
+    else if (highlights >= 2 && (flags & 4u) != 0u)
+        rgb = mix(rgb, vec3(.22, .60, 1.), .45);
+    // Hidden and deleted rows were already culled. Skip locked and inactive
+    // layers as well so the preview obeys the same eligibility as selection.
+    if (volumeMode != 0 && (flags & 36u) == 0u) {
+        vec3 delta = data.xyz - volumeCenter;
+        bool inside = volumeMode == 1
+            ? all(lessThanEqual(abs(worldToBox * delta), volumeHalf))
+            : dot(delta, delta) <= volumeHalf.x * volumeHalf.x;
+        if (inside)
+            rgb = mix(rgb, vec3(.07, .85, .97), .55);
+    }
+    outData[index].pixelAndAxis = vec4(pixel, ellipseAxes.xy);
+    outData[index].shapeAndAlpha = vec4(ellipseAxes.z, extent, guideWeight, opacity);
+    outData[index].color = vec4(rgb, log2(depth / depthScale));
+}

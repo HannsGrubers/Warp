@@ -1,0 +1,20 @@
+# CUDA kernels, the native geometry worker, the Windows launcher and GLSL sources.
+BasedOnStyle: LLVM
+ColumnLimit: 100
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortCaseLabelsOnASingleLine: false
+IndentCaseLabels: true
+SortIncludes: Never
+BreakBeforeBinaryOperators: None
+DerivePointerAlignment: false
+PointerAlignment: Left
+SeparateDefinitionBlocks: Always
+ReflowComments: Never
+---
+Language: CSharp
+BreakBeforeBraces: Allman

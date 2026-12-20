@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Use Warp from a local workflow | Warp</title>
+<style>
+:root{color-scheme:light dark;--page:#fafaf9;--text:#24272b;--muted:#5f646e;--lines:#d7dade;--link:#275c90;--inset:#eef0f2;--table:#fff;--ui:#24272b;--code:#202329;--codefg:#e6edf3}
+@media(prefers-color-scheme:dark){:root{--page:#212327;--text:#e4e6ea;--muted:#b6becb;--lines:#41454d;--link:#a4cefa;--inset:#30343a;--table:#24272b;--ui:#191b1e}}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--text);margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+header{background:var(--ui);color:#eceff3}
+header div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 30px}
+header b{font-size:22px;letter-spacing:-.6px;color:#ffac5e}
+header span{font-size:14px;color:#c7ccd4}
+header a{margin-left:auto;color:#f1f4fa;font-size:14px}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:50px;max-width:1240px;margin:auto;padding:45px 30px 90px}
+nav{position:sticky;top:24px;align-self:start;max-height:91vh;overflow:auto;font-size:14px;line-height:1.4}
+nav a{display:block;text-decoration:none;color:var(--muted);padding:7px 0}
+nav h2{font-size:15px;border:0;padding:0;margin:4px 0 8px}
+nav a:hover,nav a:focus{color:var(--link);text-decoration:underline}
+nav .first{display:block;color:var(--link);font-weight:600;padding-top:20px}
+article{min-width:0}
+h1,h2,h3{line-height:1.23;font-weight:650;text-wrap:balance;scroll-margin-top:20px}
+h1{margin:0 0 9px;font-size:clamp(29px,3vw,40px);letter-spacing:-1.1px}
+.meta{margin:0 0 24px;color:var(--muted);font-size:14px}
+h2{border-top:1px solid var(--lines);padding-top:26px;margin:42px 0 18px;font-size:26px;letter-spacing:-.5px}
+h3{font-size:19px;margin:26px 0 9px}
+p{margin:0 0 15px;max-width:84ch}
+a{color:var(--link);text-underline-offset:3px}
+li{margin-bottom:12px}
+pre,code{font: .91em/1.5 Consolas,"Cascadia Code",monospace}
+code{background:var(--inset);border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}
+pre{padding:19px 22px;color:var(--codefg);background:var(--code);overflow:auto;border-radius:5px}
+pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
+.table{overflow:auto;margin:14px 0 20px}
+table{border-collapse:collapse;text-align:left;background:var(--table);font-size:15px;line-height:1.52;width:100%}
+td,th{padding:11px 13px;vertical-align:top;border-bottom:1px solid var(--lines);overflow-wrap:break-word}
+td:first-child{width:24%;min-width:126px;font-weight:600}
+th{background:var(--inset);font-weight:600}
+td:nth-child(3){width:43%}
+@media(max-width:900px){main{display:block;padding:25px 20px 65px}nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:26px}nav a,nav .first{padding:0;font-size:13px}nav h2{display:none}header div{padding:12px 20px}header span{display:none}td,th{padding:9px}td:first-child{min-width:100px}}
+@media print{nav,header{display:none}main{display:block;padding:0}body,pre,pre code,code,td,th{background:white;color:#111;font-size:10pt}tr,pre{break-inside:avoid}pre{white-space:pre-wrap;padding:7pt}h2,h3{break-after:avoid}.table{overflow:visible}}
+</style></head>
+<body><header><div><b>Warp</b><span>Local workflows</span><a href="MCP.md">Markdown source</a></div></header>
+<main><nav aria-label="Contents"><h2>Contents</h2><a href="#connect-the-first-client">Connect the first client</a><a href="#start-without-opening-studio">Start without opening Studio</a><a href="#a-complete-request">A complete request</a><a href="#tools">Tools</a><a href="#sources-and-training">Sources and training</a><a href="#exports-and-cropping">Exports and cropping</a><a href="#failure-and-recovery">Failure and recovery</a><a href="#profile-administration">Profile administration</a></nav>
+<article><h1>Use Warp from a local workflow</h1>
+<p>Warp can build a Gaussian splat without a desktop window. A client sends JSON over standard input and output to <strong>Warp.exe</strong>. A separate local process owns the queue. Accepted jobs continue after a client disconnects. First setup downloads and verifies the runtime packages unless you supply the offline package folder. After setup, the workflow runs locally without a web server, login or global Python installation.</p>
+<h2 id="connect-the-first-client">Connect the first client</h2>
+<ol>
+<li>In Warp, open <strong>Run → MCP workflows</strong>. Choose <strong>Create local profile</strong> if the profile does not exist. A profile controls which files and operations a client may use.</li>
+<li>Choose <strong>Start host</strong>. Wait for <strong>Running</strong> and use <strong>Copy client JSON</strong>. In a client with separate fields, use the full path to <code>Warp.exe</code> and three arguments, <code>--mcp</code>, <code>--profile</code> and <code>local</code>. Start this independent host first for clients that terminate their child processes on disconnect.</li>
+<li>Click <strong>Open</strong> beside Input and copy a capture there. For example, use <code>capture.mp4</code>. A source path is relative to the input alias. Use the name on disk, including the extension.</li>
+<li>Ask the client to inspect the capture. Review the resolved views, lens, step and splat limits, disk allowance and expected outputs before submitting. The desktop can now be closed.</li>
+<li>After the job succeeds, use the manifest to locate <code>project.warp</code> and the trained PLY in Results. Keep the whole project folder if you want to retrain using the same cameras.</li>
+<li>Disconnect clients and choose <strong>Stop host</strong> when done. Stop refuses to abandon a queued or running job. Stopping the host does not revoke the profile. Remove the server entry from the client to disconnect it permanently.</li>
+</ol>
+<p>The <strong>local</strong> profile creates these folders beside the executable. Keep private data outside the approved roots.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Automation/local/Inbox</code></td>
+<td>Read-only input alias <code>captures</code></td>
+</tr>
+<tr>
+<td><code>Automation/local/Results</code></td>
+<td>Writable output alias <code>results</code>. Each run receives its own directory.</td>
+</tr>
+<tr>
+<td><code>Automation/local/State</code></td>
+<td>Private SQLite catalog and the current host's authenticated endpoint</td>
+</tr>
+<tr>
+<td><code>Automation/Profiles/local.json</code></td>
+<td>Operator-managed permissions, root mappings and limits</td>
+</tr>
+<tr>
+<td><code>Automation/Clients/local.json</code></td>
+<td>Example client registration. Copy the registration again after moving Warp.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="start-without-opening-studio">Start without opening Studio</h2>
+<p>From PowerShell in the directory containing <code>Warp.exe</code>, prepare a fresh installation and provision the named profile once. Skip initialization for an existing profile. Each profile has independent input and output folders. A new initialization will refuse to overwrite a profile.</p>
+<pre><code class="language-powershell">$warp = (Resolve-Path -LiteralPath &quot;.\Warp.exe&quot;).Path
+$setup = Start-Process -FilePath $warp -ArgumentList &quot;--prepare-runtime&quot; -WindowStyle Hidden -Wait -PassThru
+if ($setup.ExitCode -ne 0) { throw &quot;Warp setup failed.&quot; }
+&amp; $warp --mcp-init --profile local | Out-String
+Start-Process -FilePath $warp -ArgumentList &quot;--job-host&quot;,&quot;--profile&quot;,&quot;local&quot; -WindowStyle Hidden
+&amp; $warp --mcp-status --profile local | Out-String
+</code></pre>
+<p>The host can take a few seconds to start. Repeat the status call until it reports <code>host_ready</code>. Only a host launched on demand exits after an idle timeout. A host started explicitly waits for <code>--stop-job-host</code>. Direct the MCP client to start its own adapter using the JSON below. Substitute your actual executable location. Keep the executable and profile fixed in trusted client configuration.</p>
+<pre><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;warp&quot;: {
+      &quot;command&quot;: &quot;C:\\Apps\\Warp\\Warp.exe&quot;,
+      &quot;args&quot;: [&quot;--mcp&quot;, &quot;--profile&quot;, &quot;local&quot;]
+    }
+  }
+}
+</code></pre>
+<p>A normal local launch can start the job host on demand. A client running in a Windows kill-on-close process group will receive <code>HOST_REQUIRED</code> until an independent host is running. That restriction protects the worker's lifetime. Warp never attempts to escape the client's process controls. Use standard input and output transport. The executable starts a protocol adapter when <code>--mcp</code> is its first argument. Running that command alone in a terminal will wait for protocol messages.</p>
+<p>When the queue is empty, stop a manually started host from PowerShell with the following command.</p>
+<pre><code class="language-powershell">&amp; $warp --stop-job-host --profile local | Out-String
+</code></pre>
+<h2 id="a-complete-request">A complete request</h2>
+<p>A suitable first instruction for an MCP client is “Inspect capture.mp4 in captures using Warp Balanced. Show me the estimated budget. After approval, submit once, track it to completion and return the project, PLY, compact splat and preview paths.”</p>
+<p>The following snippets are <strong>tool arguments</strong>. Your MCP client supplies protocol metadata. Call <code>warp_capabilities</code> first with an empty object, then send this to <code>warp_plan</code>.</p>
+<pre><code class="language-json">{
+  &quot;source&quot;: {&quot;kind&quot;: &quot;video&quot;, &quot;path&quot;: &quot;capture.mp4&quot;, &quot;long_edge_px&quot;: 1920},
+  &quot;training&quot;: {&quot;engine&quot;: &quot;warpspeed&quot;, &quot;profile&quot;: &quot;Balanced&quot;},
+  &quot;delivery&quot;: {&quot;name&quot;: &quot;Capture&quot;, &quot;formats&quot;: [&quot;project&quot;, &quot;ply&quot;, &quot;splat&quot;, &quot;png&quot;]}
+}
+</code></pre>
+<p>A ready plan contains a <code>plan_id</code>, <code>digest</code>, expiration time, source fingerprint, effective settings and estimated resource usage. Planning reads metadata without creating a reconstruction. A <code>needs_input</code> result identifies the missing choice. Supply it to a new plan. Always check warnings. The estimates cannot guarantee that a camera solve will work or that every requested image will register.</p>
+<p>Persist the plan ID, digest and a unique key before calling <code>warp_submit</code>. Replace the illustrative ID and hash below with the actual values.</p>
+<pre><code class="language-json">{
+  &quot;plan_id&quot;: &quot;p_0123456789abcdef0123456789abcdef&quot;,
+  &quot;expected_digest&quot;: &quot;sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef&quot;,
+  &quot;idempotency_key&quot;: &quot;capture-17&quot;
+}
+</code></pre>
+<p>Store the returned <code>job_id</code>. Poll <code>warp_status</code> with the job ID and the last saved cursor. The first cursor is zero. A wait can be at most 10 seconds. Each response includes at most 50 event entries. Advance to <code>next_cursor</code>, drain any additional page marked <code>more_events</code> and respect <code>poll_after_ms</code>. The stage changes between image preparation, cameras, verification, training and delivery. Counters are stage-specific.</p>
+<pre><code class="language-json">{&quot;job_id&quot;:&quot;j_0123456789abcdef0123456789abcdef&quot;,&quot;cursor&quot;:0,&quot;wait_ms&quot;:5000}
+</code></pre>
+<p>Call <code>warp_artifacts</code> with the job ID when the job finishes. Combine each returned root alias with its relative path in the configured root. Check <code>available</code>, file size and SHA-256. The manifest only describes local files. The client must be able to access that location or have a separate trusted transfer step.</p>
+<h2 id="tools">Tools</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>warp_capabilities</code></td>
+<td>Check the host, engine options, permissions, limits, aliases and GPU estimate source.</td>
+</tr>
+<tr>
+<td><code>warp_plan</code></td>
+<td>Validate a generation or file-only conversion. Plans expire after 30 minutes by default.</td>
+</tr>
+<tr>
+<td><code>warp_submit</code></td>
+<td>Admit one reviewed plan. The same key and request digest return the same job, including after a lost reply. A changed request needs a new key.</td>
+</tr>
+<tr>
+<td><code>warp_status</code></td>
+<td>Return the current state, counters, recent events, warnings, wall time and result.</td>
+</tr>
+<tr>
+<td><code>warp_list_jobs</code></td>
+<td>Find earlier jobs by state and optional page cursor. The default page has 20 jobs.</td>
+</tr>
+<tr>
+<td><code>warp_finish</code></td>
+<td>Request an early stop with a usable model when <code>can_finish</code> is true. The engine chooses a safe save point.</td>
+</tr>
+<tr>
+<td><code>warp_cancel</code></td>
+<td>Cancel before dispatch or request cancellation of the owned worker. Completed checkpoints are preserved. Check the terminal state.</td>
+</tr>
+<tr>
+<td><code>warp_artifacts</code></td>
+<td>Recheck the published files against their manifest. Missing or changed files are marked unavailable.</td>
+</tr>
+<tr>
+<td><code>warp_export</code></td>
+<td>Queue another delivery from a published project or splat. Use a new key for every distinct derivative.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The adapter supports ordinary tools with both modern and legacy MCP clients. It also exposes <code>warp://configuration/capabilities</code>, <code>warp://jobs/{job_id}/status</code>, <code>warp://jobs/{job_id}/manifest</code> and <code>warp://jobs/{job_id}/events</code>. The last endpoint accepts a numeric <code>?cursor=</code>. Two optional prompts, <code>warp_video_to_splat</code> and <code>warp_reuse_cameras</code>, guide a client through the same tools. Progress notifications apply to live requests. Job IDs and status polling work without the optional MCP Tasks extension, which this build does not advertise.</p>
+<h2 id="sources-and-training">Sources and training</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Fields and constraints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordinary video</td>
+<td>Use <code>kind=video</code>. Set optional <code>views</code>, <code>start_seconds</code>, <code>end_seconds</code>, <code>long_edge_px</code>, <code>adaptive</code>, <code>strict_registration</code> or <code>balance_exposure</code>. Supply <code>focal_px</code>, optional <code>focal_y_px</code> or a horizontal field of view in degrees with <code>horizontal_fov_deg</code>. An explicit <code>principal_px</code> pair locks the center in staged image coordinates.</td>
+</tr>
+<tr>
+<td>Photos</td>
+<td>Use <code>kind=photos</code> and a relative folder for natural filename order. Alternatively send <code>paths</code> with at least 12 relative filenames in capture order. File paths must be unique. Content duplicates can reduce the number staged.</td>
+</tr>
+<tr>
+<td>Stitched panorama</td>
+<td>Use <code>kind=video</code>, <code>projection=equirectangular</code>, <code>positions</code> and optional <code>hide_operator</code>. The input must be a stitched 2:1 clip. Each position produces six training views. Use Warpspeed.</td>
+</tr>
+<tr>
+<td>COLMAP or RealityScan</td>
+<td>Use <code>kind=colmap</code> with a component folder or table. For multiple components, repeat the plan with its returned <code>component_id</code>. A supplied <code>photo_root</code> is relative to the same input alias. Optional <code>views</code>, <code>seed_limit</code> and <code>rebuild_seed</code> apply to the imported dataset. Imported poses stay fixed.</td>
+</tr>
+<tr>
+<td>Saved cameras</td>
+<td>Use <code>kind=reuse</code> with either a previously published <code>job_id</code> in this profile or a relative path to a project with its original verified dataset. Always creates a separate run.</td>
+</tr>
+<tr>
+<td>Existing scene</td>
+<td>Use <code>operation=convert</code> and <code>kind=model</code> for a Gaussian PLY or SPLAT, <code>kind=project</code> for a project or <code>kind=edit</code> for a Warp edit. Omit training settings.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Warpspeed defaults to <strong>Balanced</strong>, 6,000 steps, 600,000 splats, Auto Splat, automatic spatial tiling, bounded surface recovery and final-only delivery. Choose <strong>Preview</strong>, <strong>Fast</strong>, <strong>Balanced</strong>, <strong>Auto Train</strong> or <strong>Custom</strong>. Custom requires <code>steps</code>. Auto Train accepts a step ceiling. For an adjustable splat cap use <code>splat_limit</code>. To save incremental models use <code>save=checkpoints</code> and optionally <code>checkpoint_interval</code> and <code>keep_all</code>. Thin surface protection requires at least 4,000 steps. The worker checks the actual verified dataset again before training.</p>
+<p>The ordinary Warpspeed limit is 600 training views, with up to 3,000 for supported imported and panorama routes. Warpspeed uses SH degree 3 and at most 1,920 px on the long side. It requires suitable NVIDIA hardware. Higher splat limits above two million require spatial allocation and an increased profile budget. Brush must be permitted in the profile. It accepts Preview, Balanced, Fine and Custom. It uses checkpoint saves, its own resolution and degree controls, and no Auto Splat settings.</p>
+<h2 id="exports-and-cropping">Exports and cropping</h2>
+<p>Every generated model includes the native project and PLY. Add <code>splat</code>, <code>png</code>, <code>camera_csv</code>, <code>camera_npz</code>, <code>coverage_csv</code> or <code>dataset_zip</code> where available. Compact SPLAT discards directional color. Camera metadata comes from the original solve. Dataset ZIP includes photographs and requires separate permission. PNG uses an offscreen OpenGL 4.3 context at 1280 × 720. It uses the saved opening view if valid and available. A missing graphics context may prevent this derivative while the primary PLY remains usable.</p>
+<p>For additional delivery use the source job and an artifact ID from its manifest. The next example asks <code>warp_export</code> for a rotated crop. Choose the actual artifact and scene coordinates first. Box dimensions are full lengths. Angles are XYZ degrees. For a sphere replace the box parameters with <code>shape=sphere</code>, <code>center</code> and <code>diameter</code>.</p>
+<pre><code class="language-json">{
+  &quot;job_id&quot;:&quot;j_0123456789abcdef0123456789abcdef&quot;,
+  &quot;artifact_id&quot;:&quot;ply&quot;,
+  &quot;format&quot;:&quot;splat&quot;,
+  &quot;idempotency_key&quot;:&quot;inventory-17-crop-1&quot;,
+  &quot;filters&quot;:{&quot;volume&quot;:{&quot;shape&quot;:&quot;box&quot;,&quot;center&quot;:[0,0,0],&quot;size&quot;:[2,3,1],&quot;angles_deg&quot;:[0,0,15],&quot;keep&quot;:&quot;inside&quot;}}
+}
+</code></pre>
+<p>The derivative has its own job ID. Poll it separately. Filters apply to PLY and SPLAT. Use <code>min_opacity</code> from zero to one, <code>exclude_estimated</code> where an estimated layer is known, and <code>keep=outside</code> for an inverted volume. Use <code>selected_only</code> or <code>active_layer_only</code> when converting a saved Warp edit. Hidden and deleted splats stay out of geometry exports. Use the project artifact for camera or dataset output.</p>
+<h2 id="failure-and-recovery">Failure and recovery</h2>
+<ul>
+<li>A lost submit response is safe to retry with the same plan digest and key. Use a new key to intentionally generate another model. After an adapter disconnect, reattach to the same job using <code>warp_status</code>.</li>
+<li>A job moves from <code>queued</code> to <code>running</code> to <code>publishing</code>. Terminal states are <code>succeeded</code>, <code>partial</code>, <code>cancelled</code>, <code>failed</code> and <code>interrupted</code>. A successful status query can report an unsuccessful job. Check both protocol errors and job state.</li>
+<li><code>partial</code> means a delivery failed but another artifact survived. Inspect <code>output_errors</code>. Request only the missing format again with <code>warp_export</code>. An accepted cancellation may spend time in <code>cancelling</code> while the worker closes. File-only operations cancel between completed writes.</li>
+<li>A host crash or reboot can end a fit. Restart the host, find the job and inspect the manifest. A checkpoint marked <code>checkpoint=true</code> is a usable partial model. It cannot restore the optimizer. A fresh fit can reuse a complete camera dataset if one exists.</li>
+<li>For <code>PROFILE_CHANGED</code>, <code>HOST_VERSION</code> or an upgrade, disconnect clients, allow active work to finish, stop the old host, restart it and make a new plan. Do not move or edit a profile while it is in use.</li>
+<li>One local GPU lease protects training and PNG rendering across Warp instances. An occupied GPU can leave work queued. Existing output files are never overwritten by automation. Old results count against the storage allowance. Archive them manually when necessary.</li>
+</ul>
+<h2 id="profile-administration">Profile administration</h2>
+<p>The operator controls the JSON profile. Roots must be separate directories on a fixed local drive. Relative roots resolve beside the executable. Avoid synced folders for the live SQLite state when configuring unattended production. Use a separate output tree for each profile and keep the state directory private to the Windows account. Profile names select a configuration, not an OS sandbox. Use different Windows accounts for mutually untrusted workloads.</p>
+<p>The initial profile allows generation, conversion, additional exports and job controls. Add <code>dataset_zip</code> or <code>brush</code> to the permissions array only if needed. Set job, file, byte, duration, step and splat ceilings in <code>limits</code>. Defaults allow eight outstanding jobs, 10,000 input files, 40 GiB of input, 80 GiB in the output root, a 5 GiB disk reserve, 180 minutes per job, 60,000 steps and two million splats. Estimates and periodic checks are safeguards, not filesystem quotas. A manually started host persists. An automatically started idle host normally stops after 180 seconds.</p>
+<p>Do not point an input alias at a whole personal drive. Use a trusted MCP client and review tool permissions before allowing unattended processing. The interface does not accept shell commands, arbitrary application arguments or user-supplied job JSON. No remote HTTP or unattended file transfer service is enabled.</p>
+</article></main></body></html>

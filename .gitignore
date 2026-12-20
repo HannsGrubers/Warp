@@ -1,0 +1,71 @@
+# Generated builds and local installations
+/build/
+/dist/
+/Release/
+/Warp Runtime/
+/Warp packages/
+/Read Warp.html
+/app/solver/engine/build.sha256
+*.exe
+*.dll
+*.pyd
+*.cubin
+*.whl
+*.zip
+*.sha256
+
+# Per-user state and jobs
+/Settings/
+/Projects/
+/Automation/
+/Cache/
+/Diagnostics/
+/Exports/
+/qa/*
+!/qa/*.py
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db
+*.db-*
+
+# Local tools
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Captures, reconstructions and training data
+*.warp
+*.warpedit
+*.ply
+*.splat
+*.spz
+*.psht
+*.npz
+*.npy
+*.mp4
+*.m4v
+*.mov
+*.avi
+*.webm
+*.mkv
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.tif
+*.tiff
+*.onnx
+!docs/editor.png
+!app/panorama/human_segmentation_pphumanseg_2023mar.onnx

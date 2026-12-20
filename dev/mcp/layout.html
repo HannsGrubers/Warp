@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>%TITLE% | Warp</title>
+<style>
+:root{color-scheme:light dark;--page:#fafaf9;--text:#24272b;--muted:#5f646e;--lines:#d7dade;--link:#275c90;--inset:#eef0f2;--table:#fff;--ui:#24272b;--code:#202329;--codefg:#e6edf3}
+@media(prefers-color-scheme:dark){:root{--page:#212327;--text:#e4e6ea;--muted:#b6becb;--lines:#41454d;--link:#a4cefa;--inset:#30343a;--table:#24272b;--ui:#191b1e}}
+*{box-sizing:border-box}
+body{background:var(--page);color:var(--text);margin:0;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+header{background:var(--ui);color:#eceff3}
+header div{max-width:1240px;margin:auto;display:flex;align-items:center;gap:18px;padding:14px 30px}
+header b{font-size:22px;letter-spacing:-.6px;color:#ffac5e}
+header span{font-size:14px;color:#c7ccd4}
+header a{margin-left:auto;color:#f1f4fa;font-size:14px}
+main{display:grid;grid-template-columns:235px minmax(0,1fr);gap:50px;max-width:1240px;margin:auto;padding:45px 30px 90px}
+nav{position:sticky;top:24px;align-self:start;max-height:91vh;overflow:auto;font-size:14px;line-height:1.4}
+nav a{display:block;text-decoration:none;color:var(--muted);padding:7px 0}
+nav h2{font-size:15px;border:0;padding:0;margin:4px 0 8px}
+nav a:hover,nav a:focus{color:var(--link);text-decoration:underline}
+nav .first{display:block;color:var(--link);font-weight:600;padding-top:20px}
+article{min-width:0}
+h1,h2,h3{line-height:1.23;font-weight:650;text-wrap:balance;scroll-margin-top:20px}
+h1{margin:0 0 9px;font-size:clamp(29px,3vw,40px);letter-spacing:-1.1px}
+.meta{margin:0 0 24px;color:var(--muted);font-size:14px}
+h2{border-top:1px solid var(--lines);padding-top:26px;margin:42px 0 18px;font-size:26px;letter-spacing:-.5px}
+h3{font-size:19px;margin:26px 0 9px}
+p{margin:0 0 15px;max-width:84ch}
+a{color:var(--link);text-underline-offset:3px}
+li{margin-bottom:12px}
+pre,code{font: .91em/1.5 Consolas,"Cascadia Code",monospace}
+code{background:var(--inset);border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}
+pre{padding:19px 22px;color:var(--codefg);background:var(--code);overflow:auto;border-radius:5px}
+pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
+.table{overflow:auto;margin:14px 0 20px}
+table{border-collapse:collapse;text-align:left;background:var(--table);font-size:15px;line-height:1.52;width:100%}
+td,th{padding:11px 13px;vertical-align:top;border-bottom:1px solid var(--lines);overflow-wrap:break-word}
+td:first-child{width:24%;min-width:126px;font-weight:600}
+th{background:var(--inset);font-weight:600}
+td:nth-child(3){width:43%}
+@media(max-width:900px){main{display:block;padding:25px 20px 65px}nav{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:26px}nav a,nav .first{padding:0;font-size:13px}nav h2{display:none}header div{padding:12px 20px}header span{display:none}td,th{padding:9px}td:first-child{min-width:100px}}
+@media print{nav,header{display:none}main{display:block;padding:0}body,pre,pre code,code,td,th{background:white;color:#111;font-size:10pt}tr,pre{break-inside:avoid}pre{white-space:pre-wrap;padding:7pt}h2,h3{break-after:avoid}.table{overflow:visible}}
+</style></head>
+<body><header><div><b>Warp</b><span>%SUB%</span><a href="%NAME%">Markdown source</a></div></header>
+<main><nav aria-label="Contents"><h2>Contents</h2>%NAV%</nav>
+<article>%CONTENT%</article></main></body></html>
